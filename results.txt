@@ -1,0 +1,174 @@
+26/11/28 10:40:39 WARN Utils: Your hostname, Beasts-MacBook-Air.local resolves to a loopback address: 127.0.0.1; using 192.168.16.195 instead (on interface en0)
+26/11/28 10:40:39 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+26/11/28 10:40:40 INFO SparkContext: Running Spark version 3.5.5
+26/11/28 10:40:40 INFO SparkContext: OS info Mac OS X, 26.6.2, aarch64
+26/11/28 10:40:40 INFO SparkContext: Java version 17.0.21.1
+26/11/28 10:40:40 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/28 10:40:40 INFO ResourceUtils: ==============================================================
+26/11/28 10:40:40 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/28 10:40:40 INFO ResourceUtils: ==============================================================
+26/11/28 10:40:40 INFO SparkContext: Submitted application: Diabetes Prediction with Spark MLlib
+26/11/28 10:40:40 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/28 10:40:40 INFO ResourceProfile: Limiting resource is cpu
+26/11/28 10:40:40 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/28 10:40:40 INFO SecurityManager: Changing view acls to: rajsavsingh
+26/11/28 10:40:40 INFO SecurityManager: Changing modify acls to: rajsavsingh
+26/11/28 10:40:40 INFO SecurityManager: Changing view acls groups to: 
+26/11/28 10:40:40 INFO SecurityManager: Changing modify acls groups to: 
+26/11/28 10:40:40 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: rajsavsingh; groups with view permissions: EMPTY; users with modify permissions: rajsavsingh; groups with modify permissions: EMPTY
+26/11/28 10:40:40 INFO Utils: Successfully started service 'sparkDriver' on port 59808.
+26/11/28 10:40:40 INFO SparkEnv: Registering MapOutputTracker
+26/11/28 10:40:40 INFO SparkEnv: Registering BlockManagerMaster
+26/11/28 10:40:40 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/28 10:40:40 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/28 10:40:40 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/28 10:40:40 INFO DiskBlockManager: Created local directory at /private/var/folders/sw/r7__svtx0fz_j3xvz7bwr29h0000gn/T/blockmgr-487fc44c-7159-4bc5-8db6-039aabb3f666
+26/11/28 10:40:40 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/11/28 10:40:40 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/28 10:40:40 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/28 10:40:40 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/28 10:40:40 INFO Executor: Starting executor ID driver on host 192.168.16.195
+26/11/28 10:40:40 INFO Executor: OS info Mac OS X, 26.6.2, aarch64
+26/11/28 10:40:40 INFO Executor: Java version 17.0.21.1
+26/11/28 10:40:40 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/11/28 10:40:40 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@695a8b7b for default.
+26/11/28 10:40:40 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 59809.
+26/11/28 10:40:40 INFO NettyBlockTransferService: Server created on 192.168.16.195:59809
+26/11/28 10:40:40 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/28 10:40:40 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 192.168.16.195, 59809, None)
+26/11/28 10:40:40 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.16.195:59809 with 434.4 MiB RAM, BlockManagerId(driver, 192.168.16.195, 59809, None)
+26/11/28 10:40:40 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 192.168.16.195, 59809, None)
+26/11/28 10:40:40 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 192.168.16.195, 59809, None)
+=== Dataset structure ===
+root
+ |-- Pregnancies: integer (nullable = true)
+ |-- Glucose: integer (nullable = true)
+ |-- BloodPressure: integer (nullable = true)
+ |-- SkinThickness: integer (nullable = true)
+ |-- Insulin: integer (nullable = true)
+ |-- BMI: double (nullable = true)
+ |-- DiabetesPedigreeFunction: double (nullable = true)
+ |-- Age: integer (nullable = true)
+ |-- Outcome: integer (nullable = true)
+
+Rows: 768
++-----------+-------+-------------+-------------+-------+----+------------------------+---+-------+
+|Pregnancies|Glucose|BloodPressure|SkinThickness|Insulin|BMI |DiabetesPedigreeFunction|Age|Outcome|
++-----------+-------+-------------+-------------+-------+----+------------------------+---+-------+
+|6          |148    |72           |35           |0      |33.6|0.627                   |50 |1      |
+|1          |85     |66           |29           |0      |26.6|0.351                   |31 |0      |
+|8          |183    |64           |0            |0      |23.3|0.672                   |32 |1      |
+|1          |89     |66           |23           |94     |28.1|0.167                   |21 |0      |
+|0          |137    |40           |35           |168    |43.1|2.288                   |33 |1      |
++-----------+-------+-------------+-------------+-------+----+------------------------+---+-------+
+only showing top 5 rows
+
+
+=== Missing values before cleaning ===
++-----------+-------+-------------+-------------+-------+---+------------------------+---+-------+
+|Pregnancies|Glucose|BloodPressure|SkinThickness|Insulin|BMI|DiabetesPedigreeFunction|Age|Outcome|
++-----------+-------+-------------+-------------+-------+---+------------------------+---+-------+
+|0          |0      |0            |0            |0      |0  |0                       |0  |0      |
++-----------+-------+-------------+-------------+-------+---+------------------------+---+-------+
+
+
+=== Zero values treated as missing in clinical measurements ===
++-------+-------------+-------------+-------+---+
+|Glucose|BloodPressure|SkinThickness|Insulin|BMI|
++-------+-------------+-------------+-------+---+
+|5      |35           |227          |374    |11 |
++-------+-------------+-------------+-------+---+
+
+
+=== Invalid rows ===
+Invalid row count: 0
++-----------+-------+-------------+-------------+-------+---+------------------------+---+-------+
+|Pregnancies|Glucose|BloodPressure|SkinThickness|Insulin|BMI|DiabetesPedigreeFunction|Age|Outcome|
++-----------+-------+-------------+-------------+-------+---+------------------------+---+-------+
++-----------+-------+-------------+-------------+-------+---+------------------------+---+-------+
+
+
+Training rows: 645
+Testing rows: 123
+26/11/28 10:40:45 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.JNIBLAS
+26/11/28 10:40:45 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.VectorBLAS
+
+=== Test-set model comparison ===
++-------------------+------------------+-------------------+------------------+------------------+
+|Model              |Accuracy          |Precision (class 1)|Recall (class 1)  |F1-score (class 1)|
++-------------------+------------------+-------------------+------------------+------------------+
+|Decision Tree      |0.8048780487804879|0.6938775510204082 |0.7906976744186046|0.7391304347826086|
+|Logistic Regression|0.7967479674796748|0.78125            |0.5813953488372093|0.6666666666666666|
+|Random Forest      |0.7804878048780488|0.75               |0.5581395348837209|0.6399999999999999|
++-------------------+------------------+-------------------+------------------+------------------+
+
+Best model by class 1 F1-score: Decision Tree
+
+=== Predictions for fictional example records ===
++-----------+-------+-------------+-------------+-------+----+------------------------+---+-----------------+
+|Pregnancies|Glucose|BloodPressure|SkinThickness|Insulin|BMI |DiabetesPedigreeFunction|Age|Predicted Outcome|
++-----------+-------+-------------+-------------+-------+----+------------------------+---+-----------------+
+|2          |120.0  |70.0         |25.0         |100.0  |30.5|0.45                    |28 |0                |
+|6          |165.0  |82.0         |35.0         |200.0  |38.2|0.78                    |52 |1                |
++-----------+-------+-------------+-------------+-------+----+------------------------+---+-----------------+
+
+Predicted Outcome 1 means the model assigned the positive class; it is not a diagnosis.
+
+=== Pipeline query plan ===
+== Physical Plan ==
+* Project (10)
++- * Project (9)
+   +- * Project (8)
+      +- * Sample (7)
+         +- * Project (6)
+            +- * Sort (5)
+               +- * Project (4)
+                  +- * Project (3)
+                     +- * Filter (2)
+                        +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [9]: [Pregnancies#17, Glucose#18, BloodPressure#19, SkinThickness#20, Insulin#21, BMI#22, DiabetesPedigreeFunction#23, Age#24, Outcome#25]
+Batched: false
+Location: InMemoryFileIndex [file:/Users/rajsavsingh/Downloads/assignment-3/data/pima_diabetes.csv]
+PushedFilters: [IsNotNull(Pregnancies), IsNotNull(Glucose), IsNotNull(BloodPressure), IsNotNull(SkinThickness), IsNotNull(Insulin), IsNotNull(BMI), IsNotNull(Age), IsNotNull(DiabetesPedigreeFunction), GreaterThanOrEqual(Pregnancies,0), GreaterThanOrEqual(Glucose,0), GreaterThanOrEqual(BloodPressure,0), GreaterThanOrEqual(SkinThickness,0), GreaterThanOrEqual(Insulin,0), GreaterThanOrEqual(BMI,0.0), GreaterThan(Age,0), GreaterThanOrEqual(DiabetesPedigreeFunction,0.0), In(Outcome, [0,1])]
+ReadSchema: struct<Pregnancies:int,Glucose:int,BloodPressure:int,SkinThickness:int,Insulin:int,BMI:double,DiabetesPedigreeFunction:double,Age:int,Outcome:int>
+
+(2) Filter [codegen id : 1]
+Input [9]: [Pregnancies#17, Glucose#18, BloodPressure#19, SkinThickness#20, Insulin#21, BMI#22, DiabetesPedigreeFunction#23, Age#24, Outcome#25]
+Condition : ((((((((((((((((isnotnull(Pregnancies#17) AND isnotnull(Glucose#18)) AND isnotnull(BloodPressure#19)) AND isnotnull(SkinThickness#20)) AND isnotnull(Insulin#21)) AND isnotnull(BMI#22)) AND isnotnull(Age#24)) AND isnotnull(DiabetesPedigreeFunction#23)) AND (Pregnancies#17 >= 0)) AND (Glucose#18 >= 0)) AND (BloodPressure#19 >= 0)) AND (SkinThickness#20 >= 0)) AND (Insulin#21 >= 0)) AND (BMI#22 >= 0.0)) AND (Age#24 > 0)) AND (DiabetesPedigreeFunction#23 >= 0.0)) AND Outcome#25 IN (0,1))
+
+(3) Project [codegen id : 1]
+Output [9]: [cast(Pregnancies#17 as double) AS Pregnancies#344, cast(Glucose#18 as double) AS Glucose#354, cast(BloodPressure#19 as double) AS BloodPressure#364, cast(SkinThickness#20 as double) AS SkinThickness#374, cast(Insulin#21 as double) AS Insulin#384, BMI#22, DiabetesPedigreeFunction#23, cast(Age#24 as double) AS Age#414, cast(Outcome#25 as double) AS Outcome#424]
+Input [9]: [Pregnancies#17, Glucose#18, BloodPressure#19, SkinThickness#20, Insulin#21, BMI#22, DiabetesPedigreeFunction#23, Age#24, Outcome#25]
+
+(4) Project [codegen id : 1]
+Output [9]: [Pregnancies#344, CASE WHEN (isnull(Glucose#354) OR (Glucose#354 = 0.0)) THEN null ELSE Glucose#354 END AS Glucose#434, CASE WHEN (isnull(BloodPressure#364) OR (BloodPressure#364 = 0.0)) THEN null ELSE BloodPressure#364 END AS BloodPressure#444, CASE WHEN (isnull(SkinThickness#374) OR (SkinThickness#374 = 0.0)) THEN null ELSE SkinThickness#374 END AS SkinThickness#454, CASE WHEN (isnull(Insulin#384) OR (Insulin#384 = 0.0)) THEN null ELSE Insulin#384 END AS Insulin#464, CASE WHEN (isnull(BMI#22) OR (BMI#22 = 0.0)) THEN null ELSE BMI#22 END AS BMI#474, DiabetesPedigreeFunction#23, Age#414, Outcome#424]
+Input [9]: [Pregnancies#344, Glucose#354, BloodPressure#364, SkinThickness#374, Insulin#384, BMI#22, DiabetesPedigreeFunction#23, Age#414, Outcome#424]
+
+(5) Sort [codegen id : 1]
+Input [9]: [Pregnancies#344, Glucose#434, BloodPressure#444, SkinThickness#454, Insulin#464, BMI#474, DiabetesPedigreeFunction#23, Age#414, Outcome#424]
+Arguments: [Pregnancies#344 ASC NULLS FIRST, Glucose#434 ASC NULLS FIRST, BloodPressure#444 ASC NULLS FIRST, SkinThickness#454 ASC NULLS FIRST, Insulin#464 ASC NULLS FIRST, BMI#474 ASC NULLS FIRST, DiabetesPedigreeFunction#23 ASC NULLS FIRST, Age#414 ASC NULLS FIRST, Outcome#424 ASC NULLS FIRST], false, 0
+
+(6) Project [codegen id : 1]
+Output [8]: [Pregnancies#344, Glucose#434, BloodPressure#444, SkinThickness#454, Insulin#464, BMI#474, DiabetesPedigreeFunction#23, Age#414]
+Input [9]: [Pregnancies#344, Glucose#434, BloodPressure#444, SkinThickness#454, Insulin#464, BMI#474, DiabetesPedigreeFunction#23, Age#414, Outcome#424]
+
+(7) Sample [codegen id : 1]
+Input [8]: [Pregnancies#344, Glucose#434, BloodPressure#444, SkinThickness#454, Insulin#464, BMI#474, DiabetesPedigreeFunction#23, Age#414]
+Arguments: 0.8, 1.0, false, 42
+
+(8) Project [codegen id : 1]
+Output [1]: [UDF(struct(Pregnancies, Pregnancies#344, Glucose_imputed, CASE WHEN isnull(Glucose#434) THEN 118.0 WHEN (Glucose#434 = NaN) THEN 118.0 ELSE Glucose#434 END, BloodPressure_imputed, CASE WHEN isnull(BloodPressure#444) THEN 72.0 WHEN (BloodPressure#444 = NaN) THEN 72.0 ELSE BloodPressure#444 END, SkinThickness_imputed, CASE WHEN isnull(SkinThickness#454) THEN 29.0 WHEN (SkinThickness#454 = NaN) THEN 29.0 ELSE SkinThickness#454 END, Insulin_imputed, CASE WHEN isnull(Insulin#464) THEN 125.0 WHEN (Insulin#464 = NaN) THEN 125.0 ELSE Insulin#464 END, BMI_imputed, CASE WHEN isnull(BMI#474) THEN 32.0 WHEN (BMI#474 = NaN) THEN 32.0 ELSE BMI#474 END, DiabetesPedigreeFunction, DiabetesPedigreeFunction#23, Age, Age#414)) AS unscaledFeatures#2455]
+Input [8]: [Pregnancies#344, Glucose#434, BloodPressure#444, SkinThickness#454, Insulin#464, BMI#474, DiabetesPedigreeFunction#23, Age#414]
+
+(9) Project [codegen id : 1]
+Output [1]: [UDF(unscaledFeatures#2455) AS features#2474]
+Input [1]: [unscaledFeatures#2455]
+
+(10) Project [codegen id : 1]
+Output [2]: [features#2474, UDF(UDF(features#2474)) AS prediction#2542]
+Input [1]: [features#2474]
+
+
